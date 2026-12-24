@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.hypothesis/
+.pytest_cache/
+.schemathesis/
+*.onnx
+hw2-*.json
+hw2-*.txt

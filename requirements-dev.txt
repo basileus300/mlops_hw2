@@ -1,0 +1,5 @@
+-r requirements-k8s.txt
+httpx==0.29.0
+hypothesis==6.177.3
+pytest==9.2.0
+schemathesis==4.36.5

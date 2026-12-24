@@ -1,0 +1,28 @@
+# Параметры чекера курса. Набор полей фиксирован: лишние поля он не принимает.
+transport: http
+port: 8080
+request: examples/infer.json
+
+# Доп. задание: обновление и откат. Версия видна в метаданных модели, поле versions.
+updateImage: ghcr.io/basileus300/mlops_hw:2.1.0
+
+# Доп. задание: HPA от 2 до 3 реплик.
+hpa: true
+
+# Доп. задание: база признаков. Команда mutate выполняется в Pod базы
+# и заменяет признаки demo: вместо семёрки там оказывается единица.
+db:
+  deployment: inference-db
+  keys: [DB_USER, DB_PASSWORD]
+  request: examples/infer-by-entity.json
+  mutate:
+    - sh
+    - -c
+    - >-
+      psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c
+      "UPDATE features SET pixels = (SELECT pixels FROM features WHERE entity_id = 'digit-1')
+      WHERE entity_id = 'demo'"
+  # Точные ответы модели до и после: 10 логитов, индекс максимума и есть цифра.
+  output: Plus214_Output_0
+  before: [-1.258, 0.627, 8.643, 9.429, -13.737, -6.046, -23.484, 28.334, -6.789, 3.941]
+  after: [-5.137, 10.81, -4.231, -6.152, 1.318, -2.04, -3.864, 3.723, -4.132, -4.166]

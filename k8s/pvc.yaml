@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: inference-data
+spec:
+  # Класс хранилища не указан: берётся класс кластера по умолчанию.
+  # RWO разрешает том нескольким Pod на одной ноде, см. podAffinity в deployment.yaml.
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
