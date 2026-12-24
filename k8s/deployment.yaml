@@ -36,7 +36,7 @@ spec:
                   app: inference
       containers:
         - name: inference
-          image: ghcr.io/basileus300/mlops_hw:2.0.0
+          image: ghcr.io/basileus300/mlops_hw2:2.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

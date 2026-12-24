@@ -19,7 +19,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: download
-          image: ghcr.io/basileus300/mlops_hw:2.0.0
+          image: ghcr.io/basileus300/mlops_hw2:2.0.0
           command: [python, -m, app.download]
           env:
             - name: MODEL_PATH

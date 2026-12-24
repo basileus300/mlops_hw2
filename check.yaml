@@ -4,7 +4,7 @@ port: 8080
 request: examples/infer.json
 
 # Доп. задание: обновление и откат. Версия видна в метаданных модели, поле versions.
-updateImage: ghcr.io/basileus300/mlops_hw:2.1.0
+updateImage: ghcr.io/basileus300/mlops_hw2:2.1.0
 
 # Доп. задание: HPA от 2 до 3 реплик.
 hpa: true

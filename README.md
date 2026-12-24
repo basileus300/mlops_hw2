@@ -7,7 +7,7 @@
 ## Запуск
 
 ```bash
-docker run --rm -p 8080:8080 ghcr.io/basileus300/mlops_hw:latest
+docker run --rm -p 8080:8080 ghcr.io/basileus300/mlops_hw2:latest
 ```
 
 Собрать локально: `docker build -t mnist-oip .`
@@ -47,7 +47,7 @@ PY
 
 ## Kubernetes (ДЗ2)
 
-Манифесты в [`k8s/`](k8s), параметры проверки в [`check.yaml`](check.yaml). Образы: `ghcr.io/basileus300/mlops_hw:2.0.0` и `2.1.0`, код один, различается версия в метаданных: `versions` в `/v2/models/mnist-12` и `service_version` в `/metadata`. Модели в этих образах нет, она лежит на PVC.
+Манифесты в [`k8s/`](k8s), параметры проверки в [`check.yaml`](check.yaml). Образы: `ghcr.io/basileus300/mlops_hw2:2.0.0` и `2.1.0`, код один, различается версия в метаданных: `versions` в `/v2/models/mnist-12` и `service_version` в `/metadata`. Модели в этих образах нет, она лежит на PVC.
 
 Нужны права администратора кластера (`kubectl auth can-i '*' '*' --all-namespaces` отвечает `yes`), класс хранилища по умолчанию и metrics-server для HPA.
 
@@ -94,7 +94,7 @@ hw2 -manifests -no-upload
 Обновление и откат:
 
 ```bash
-kubectl set image -n hw2 deployment/inference inference=ghcr.io/basileus300/mlops_hw:2.1.0
+kubectl set image -n hw2 deployment/inference inference=ghcr.io/basileus300/mlops_hw2:2.1.0
 kubectl rollout undo -n hw2 deployment/inference
 ```
 
